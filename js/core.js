@@ -3,6 +3,11 @@ let tab='Hoje';const tabs=['Hoje','Ideias','Projetos','Corpo','Telas','Alma','Ja
 let groups=read(base+'groups',[]), audit=read(base+'audit',[]), globalModules=read(base+'global',allModules);
 function isAdmin(){return window.cloudMode?window.cloudAdmin===true:current==='admin'}
 function activeUser(){return isAdmin()||['active',undefined].includes(users.find(u=>u.id===current)?.status)}
-function effectiveModules(){let u=users.find(u=>u.id===current);return [...new Set([...(u?.modules||[]),...groups.filter(g=>(u?.groups||[]).includes(g.id)).flatMap(g=>g.modules)])].filter(t=>globalModules.includes(t))}
+function effectiveModules(){let u=users.find(u=>u.id===current);return [...new Set([...(u?.modules||[]),...groups.filter(g=>(u?.groups||[]).includes(g.id)).flatMap(g=>moduleList(g.modules))])].filter(t=>moduleList(globalModules).includes(t))}
 function record(action){audit.unshift({action,date:new Date().toISOString()});if(!window.cloudMode)localStorage.setItem(base+'audit',JSON.stringify(audit));}
 function adminSave(){if(window.cloudMode){window.cloudAdminSave?.();return}persistUsers();localStorage.setItem(base+'groups',JSON.stringify(groups));localStorage.setItem(base+'global',JSON.stringify(globalModules));}
+
+// Normalize legacy or incomplete permission records; invalid values grant nothing.
+function moduleList(value){return Array.isArray(value)?[...new Set(value.filter(v=>allModules.includes(v)))]:[]}
+function groupList(value){return Array.isArray(value)?value.filter(v=>typeof v==='string'):[]}
+function normalizeAccess(){users=(Array.isArray(users)?users:[]).filter(u=>u&&typeof u.id==='string').map(u=>({...u,modules:moduleList(u.modules),groups:groupList(u.groups),status:['active','pending','suspended'].includes(u.status)?u.status:'pending'}));groups=(Array.isArray(groups)?groups:[]).filter(g=>g&&typeof g.id==='string').map(g=>({...g,modules:moduleList(g.modules)}));globalModules=moduleList(globalModules);}
