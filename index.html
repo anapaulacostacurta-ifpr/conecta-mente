@@ -1,1 +1,74 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ConectaMente</title><link rel="stylesheet" href="css/style.css"></head><body><header><h1>🌿 ConectaMente</h1><p>Corpo, mente e alma · Seu tempo, seu caminho.</p></header><main><div id="switcher"></div><nav id="nav" aria-label="Módulos"></nav><div id="view"></div><footer>Versão 0.3.2 · Use dados fictícios durante os testes. Não é um instrumento clínico. Em dispositivos compartilhados, evite informações sensíveis. <button onclick="resetData()">Apagar registros deste usuário</button></footer></main><script src="js/core.js?v=032"></script><script src="modules/hoje/index.js"></script><script src="modules/ideias/index.js"></script><script src="modules/projetos/index.js"></script><script src="modules/corpo/index.js"></script><script src="modules/telas/index.js"></script><script src="modules/alma/index.js"></script><script src="modules/jardim/index.js"></script><script src="modules/descobertas/index.js"></script><script src="modules/perfil/index.js"></script><script src="modules/admin/index.js?v=032"></script><script src="js/firebase-config.js"></script><script src="js/app.js"></script><script src="js/cloud.js?v=032"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   ConectaMente
+  </title>
+  <link href="css/style.css?v=033" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <h1>
+    🌿 ConectaMente
+   </h1>
+   <p>
+    Corpo, mente e alma · Seu tempo, seu caminho.
+   </p>
+  </header>
+  <main>
+   <div id="switcher">
+   </div>
+   <div class="layout">
+    <aside>
+     <button aria-controls="nav" aria-expanded="false" id="menuToggle" onclick="toggleMenu()">
+      ☰ Módulos
+     </button>
+     <nav aria-label="Módulos" id="nav">
+     </nav>
+    </aside>
+    <div class="content">
+     <div hidden="" id="dateBar">
+     </div>
+     <div id="view">
+     </div>
+    </div>
+   </div>
+   <footer>
+    Versão 0.3.3 · Use dados fictícios durante os testes. Não é um instrumento clínico. Em dispositivos compartilhados, evite informações sensíveis.
+    <button onclick="resetData()">
+     Apagar registros deste usuário
+    </button>
+   </footer>
+  </main>
+  <script src="js/core.js?v=033">
+  </script>
+  <script src="modules/hoje/index.js?v=033">
+  </script>
+  <script src="modules/ideias/index.js?v=033">
+  </script>
+  <script src="modules/projetos/index.js?v=033">
+  </script>
+  <script src="modules/corpo/index.js?v=033">
+  </script>
+  <script src="modules/telas/index.js?v=033">
+  </script>
+  <script src="modules/alma/index.js?v=033">
+  </script>
+  <script src="modules/jardim/index.js?v=033">
+  </script>
+  <script src="modules/descobertas/index.js?v=033">
+  </script>
+  <script src="modules/perfil/index.js?v=033">
+  </script>
+  <script src="modules/admin/index.js?v=033">
+  </script>
+  <script src="js/firebase-config.js">
+  </script>
+  <script src="js/app.js?v=033">
+  </script>
+  <script src="js/cloud.js?v=033">
+  </script>
+ </body>
+</html>
